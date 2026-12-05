@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ontology of an Unfinished God</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--fg:#EAE6DF;--gold:#C8A97E;--line:rgba(234,230,223,.14);--muted:rgba(234,230,223,.62);--serif:'Cormorant Garamond',Lora,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+header{max-width:1280px;margin:0 auto;padding:72px 28px 32px;text-align:center}
+.eyebrow{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.05;margin:18px 0 14px}
+.tagline{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.45rem);color:var(--muted)}
+.bar{max-width:1280px;margin:30px auto 0;padding:14px 28px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;border:1px solid transparent;border-radius:999px;color:var(--muted);transition:.25s}
+.chip:hover{color:var(--fg)}
+.chip.on{color:var(--gold);border-color:var(--gold)}
+main{max-width:1280px;margin:0 auto;padding:36px 28px 90px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);border-radius:4px;cursor:pointer;text-align:left;display:block;width:100%;transition:border-color .3s,transform .3s}
+.card:hover,.card:focus-visible{border-color:var(--gold);outline:0}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.07)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.96) 0%,rgba(10,10,10,.72) 38%,rgba(10,10,10,0) 72%)}
+.badge{position:absolute;z-index:2;top:18px;left:18px;font-size:10.5px;letter-spacing:.3em;color:var(--gold);background:rgba(18,18,18,.7);padding:6px 11px;border:1px solid rgba(200,169,126,.5);backdrop-filter:blur(4px)}
+.info{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:24px}
+.info h2{font-family:var(--serif);font-weight:500;font-size:1.85rem;line-height:1.1;margin-bottom:8px}
+.info p{font-family:var(--serif);font-size:1.08rem;line-height:1.35;color:rgba(234,230,223,.82);margin-bottom:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tag{border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.read{color:var(--gold);margin-right:4px}
+.hide{display:none!important}
+.grid.line{grid-template-columns:1fr;max-width:860px;margin:0 auto;gap:0;position:relative;padding-left:46px}
+.grid.line::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:linear-gradient(var(--gold),var(--line))}
+.grid.line .card{aspect-ratio:16/8;margin-bottom:34px;overflow:visible;border-radius:4px}
+.grid.line .card::before{content:"";position:absolute;left:-39px;top:30px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);z-index:3}
+.grid.line .card img,.grid.line .card::after,.grid.line .imgwrap{border-radius:4px}
+.imgwrap{position:absolute;inset:0;overflow:hidden}
+.imgwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,.96),rgba(10,10,10,.65) 40%,rgba(10,10,10,0) 75%)}
+.card::after{display:none}
+footer{text-align:center;padding:0 28px 60px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+/* Reader */
+.reader{position:fixed;inset:0;z-index:50;overflow-y:auto;background:var(--rbg);color:var(--rfg);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;--rbg:#161616;--rfg:#E4DFD6;--rmuted:rgba(228,223,214,.6);--rline:rgba(228,223,214,.16)}
+.reader.open{opacity:1;visibility:visible}
+.reader[data-theme=light]{--rbg:#FAF8F4;--rfg:#222;--rmuted:rgba(34,34,34,.6);--rline:rgba(34,34,34,.16)}
+.reader[data-theme=sepia]{--rbg:#F1E6D0;--rfg:#43362A;--rmuted:rgba(67,54,42,.65);--rline:rgba(67,54,42,.2)}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:70}
+.toolbar{position:sticky;top:0;z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 22px;background:var(--rbg);border-bottom:1px solid var(--rline);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.toolbar .group{align-items:center;gap:4px}
+.rbtn{padding:7px 12px;border:1px solid var(--rline);border-radius:3px;color:var(--rfg);transition:.2s}
+.rbtn:hover,.rbtn.on{border-color:var(--gold);color:var(--gold)}
+.banner{position:relative;height:clamp(200px,38vh,380px);overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.05),var(--rbg))}
+.article{max-width:680px;margin:-70px auto 0;padding:0 24px 80px;position:relative;z-index:2}
+.article .eyebrow{display:block;text-align:center}
+.article h1{font-size:clamp(2.2rem,5vw,3.4rem);text-align:center;margin:12px 0 10px}
+.article .sub{text-align:center;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--rmuted);margin-bottom:12px}
+.article .rmeta{text-align:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--rmuted);padding-bottom:30px;margin-bottom:34px;border-bottom:1px solid var(--rline)}
+.prose{--fs:20px;font-family:Lora,Georgia,serif;font-size:var(--fs);line-height:1.85}
+.prose p{margin-bottom:1.15em}
+.prose p:first-child::first-letter{font-family:var(--serif);float:left;font-size:3.6em;line-height:.8;padding:6px 10px 0 0;color:var(--gold)}
+.pager{display:flex;justify-content:space-between;gap:14px;margin-top:56px;padding-top:30px;border-top:1px solid var(--rline)}
+.pager button{flex:1;padding:16px;border:1px solid var(--rline);border-radius:3px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rfg);transition:.2s;line-height:1.5}
+.pager button small{display:block;color:var(--gold);font-size:10px;letter-spacing:.25em;margin-bottom:4px}
+.pager button:hover{border-color:var(--gold)}
+.pager .nx{text-align:right}
+.pager button[disabled]{visibility:hidden}
+.back{display:block;margin:28px auto 0;color:var(--rmuted);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.back:hover{color:var(--gold)}
+@media(max-width:960px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}header{padding-top:52px}.card{aspect-ratio:4/5}.grid.line{padding-left:34px}.grid.line .card{aspect-ratio:4/5}.grid.line .card::before{left:-30px}.grid.line::before{left:5px}.pager{flex-direction:column}.toolbar{padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="eyebrow">A Trilogy in Three Parts</span>
+  <h1>The Ontology of an Unfinished God</h1>
+  <p class="tagline">Three short stories on grief, wonder and loss, and the creator who learns them all.</p>
+</header>
+
+<div class="bar">
+  <div class="group" id="filters" role="group" aria-label="Filter parts"></div>
+  <div class="group" id="views" role="group" aria-label="View mode">
+    <button class="chip on" data-view="grid">Grid View</button>
+    <button class="chip" data-view="line">Sequence View</button>
+  </div>
+</div>
+
+<main><div class="grid" id="grid"></div></main>
+<footer>The Ontology of an Unfinished God</footer>
+
+<div class="progress" id="progress"></div>
+<div class="reader" id="reader" data-theme="dark" role="dialog" aria-modal="true" aria-label="Story reader">
+  <div class="toolbar">
+    <button class="rbtn" id="close">&larr; Back to Dashboard</button>
+    <div class="group">
+      <button class="rbtn" id="fdn" aria-label="Decrease font size">A-</button>
+      <button class="rbtn" id="fup" aria-label="Increase font size">A+</button>
+      <span style="width:10px"></span>
+      <button class="rbtn" data-theme="light">Light</button>
+      <button class="rbtn" data-theme="sepia">Sepia</button>
+      <button class="rbtn on" data-theme="dark">Dark</button>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+  <article class="article">
+    <span class="eyebrow" id="rbook"></span>
+    <h1 id="rtitle"></h1>
+    <p class="sub" id="rsub"></p>
+    <p class="rmeta" id="rmeta"></p>
+    <div class="prose" id="prose"></div>
+    <div class="pager">
+      <button id="prev"></button>
+      <button id="next" class="nx"></button>
+    </div>
+    <button class="back" id="close2">Back to Dashboard</button>
+  </article>
+</div>
+
+<script>
+/* ===== EDIT YOUR STORIES HERE =====
+   Separate paragraphs with a blank line. Each entry: title, subtitle, logline, img (cover URL), grad (fallback), read, tags, body. */
+const stories = [
+{
+  book:"BOOK I", title:"The Tear That Became a World", sub:"On grief, and what it gives birth to",
+  logline:"A god weeps in the dark, and from that single tear a world is born. Was it a mistake to create it?",
+  img:"https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1400&q=80",
+  grad:"linear-gradient(160deg,#0b1020 0%,#1d2440 55%,#3a3350 100%)",
+  read:"4 min read", tags:["Grief","Creation","Void"],
+  body:`"How can I hate something born of my grief?"
+
+The words dissolved into the void, and the darkness began to stir. An ethereal light emerged, unfolding into a vision suspended in the infinite emptiness.
+
+A solitary tear slipped from a majestic eye. It descended through the nothingness, carrying within it the weight of an immeasurable sorrow. Upon touching the abyss, it rippled, and from its fragile existence, an entire world came into being.
+
+Mountains pierced the heavens. Oceans stretched towards distant horizons, their waters restless beneath the newborn sky. Forests spread across the earth, rivers wound through ancient valleys, and creatures of every kind emerged to inhabit this newfound realm. The world breathed, flourished and grew.
+
+And then came humanity. A peculiar creation, endowed with the ability to wonder at its own existence. They built civilisations, composed symphonies, painted their dreams upon stone and canvas, and gazed at the stars in search of something greater than themselves. They discovered love, friendship and compassion, but also envy, cruelty and war. They learned to nurture life and, with equal ingenuity, devised ways to destroy it.
+
+The eye observed everything.
+
+"Look at what has become of my sorrow," the voice murmured. "A world of immeasurable beauty, inhabited by creatures capable of unimaginable suffering. They celebrate their existence, unaware of the anguish from which it emerged. They call the heavens beautiful, never knowing that their stars were born from a moment of despair."
+
+The vision grew darker. Kingdoms fell. Empires devoured one another. Children were orphaned, lovers separated, and entire generations disappeared into the forgotten pages of history. Humanity, in its pursuit of meaning, often became the very source of its own misery.
+
+A profound silence followed.
+
+"Was I wrong to create them? Would oblivion have been kinder? Had I allowed my sorrow to consume me, none of this suffering would have existed. No wars, no heartbreak, no innocent souls condemned to bear the weight of an existence they never asked for."
+
+The eye descended upon the world once more. Amidst the ruins of a forgotten civilisation, a young child chased a butterfly through a field of wildflowers. Somewhere, an old man recalled the warmth of a hand he had not held in decades. A mother watched her newborn sleep, finding in that tiny existence a reason to endure another day. Two strangers crossed paths and, without knowing it, became the beginning of each other's favourite memories.
+
+The eye lingered.
+
+There was no grand purpose to these moments. No promise of eternity, no guarantee against loss. They were fleeting, almost insignificant against the vastness of creation. Yet, somehow, they mattered.
+
+"Perhaps I have mistaken the nature of my creation," the voice confessed. "I wanted to give my sorrow a place to exist, never imagining that it would become a place where others could find happiness."
+
+A faint warmth spread across the darkness. For what was existence, if not a contradiction too profound for reason to comprehend? Beauty did not absolve suffering, nor did suffering render beauty meaningless. The same world that witnessed the cruelty of war also gave birth to acts of extraordinary kindness. A heart capable of breaking was equally capable of loving. And perhaps the fragility of all things was precisely what made them precious.
+
+The eye began to weep once more.
+
+But this time, the tear did not fall. It hovered before the darkness, reflecting the entirety of creation within its delicate surface.
+
+"Tell me," the voice asked, "if something beautiful emerges from suffering, must it forever remain indebted to the pain that brought it into being? And if I could undo my grief, would I have the heart to undo them?"
+
+The universe offered no answer.
+
+Then, on a distant planet, beneath an ordinary night sky, a human being looked towards the stars and wondered why they seemed so terribly lonely.
+
+The eye slowly closed. For the first time in an eternity, it felt understood.
+
+And creation carried on, oblivious to its origin.
+
+After all, perhaps creation was never an attempt to escape.
+
+It was an attempt to give grief a reason to exist.`
+},
+{
+  book:"BOOK II", title:"The God in the Bazaar", sub:"On wonder, and the small things",
+  logline:"For the first time in eternity, God walks among his creation, and a cup of burning chai makes him happier than galaxies ever did.",
+  img:"https://unsplash.com/photos/TmLP0VzdY_k/download?w=1400",
+  grad:"linear-gradient(160deg,#2a1608 0%,#7a4a1c 55%,#c8a97e 130%)",
+  read:"3 min read", tags:["Wonder","Curiosity","Everyday"],
+  body:`“I brought creation into existence but never bothered to experience it,” says God as he walks around in the bazaar.
+
+He stops before a shop selling clocks. Their hands move in different directions, some have stopped altogether. He finds this amusing. He had given time to the universe, yet here it was, being sold by the hour.
+
+A man sleeps beneath a shutter, his dreams spilling onto the street. Somewhere above him, a woman hangs freshly washed clothes from a balcony. A pigeon lands on a weathered windowsill, shakes its feathers and takes off again, as though it has somewhere terribly important to be.
+
+God watches.
+
+He watches a child chase a ball through a narrow alley. He watches two old men argue over something neither will remember tomorrow. He watches a shopkeeper carefully arrange fruits, one by one, as if arranging the planets into their rightful places.
+
+For the first time in eternity, he feels something unfamiliar.
+
+Curiosity.
+
+He had created oceans but never tasted their salt. He had fashioned mountains but never felt the exhaustion of climbing one. He had invented love but never known the peculiar ache of waiting for someone who might not return.
+
+He had made death, too, but had never understood why mortals spent their brief existence pretending they had forever.
+
+A little girl bumps into him. She looks up, apologises and runs away before he can respond.
+
+He smiles.
+
+Perhaps this was what he had missed. Not the grandness of creation, not the spectacle of galaxies colliding or stars being born, but these little accidents of existence. The things too insignificant to be recorded in the history of the universe.
+
+He enters a narrow lane where sunlight struggles to reach the ground. The air smells of fast food, damp stone, incense and something he cannot identify. He decides not to name it.
+
+At a tea stall, he watches a man pour chai from one glass cup into another, raising his hand higher with every pour. The liquid dances in the air, defying gravity for a fraction of a second.
+
+God laughs.
+
+The man looks at him, puzzled.
+
+God asks for a cup of the mysterious substance.
+
+It is too hot. It burns his tongue.
+
+He has never been happier.
+
+As evening descends, the buildings disappear into the haze, shop lights flicker into existence and the streets grow louder. Somewhere, a call to prayer rises above the traffic. Somewhere else, a temple bell answers without knowing it is answering.
+
+God sits on an old stone step.
+
+He thinks about going home.
+
+Then he realises he has nowhere else to be.
+
+For an entity that had existed before beginnings, the idea of spending an evening doing nothing feels almost revolutionary.
+
+He takes another sip of chai.
+
+And somewhere, in a universe expanding endlessly into the unknown, a god discovers the extraordinary burden and privilege of being alive.
+
+For once, he does not wish to create anything.
+
+He simply wishes to stay.`
+},
+{
+  book:"BOOK III", title:"The Watch That Stopped", sub:"On loss, and the one who remembers",
+  logline:"An immortal watcher falls for someone in a universe doomed to end, and keeps the last evening, and a stopped watch, forever.",
+  img:"https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1400&q=80",
+  grad:"linear-gradient(160deg,#101a1c 0%,#2c4448 55%,#7d8f8c 130%)",
+  read:"9 min read", tags:["Loss","Memory","Time"],
+  body:`I have witnessed the birth of universes.
+
+I have watched stars gather themselves out of nothingness, watched civilisations rise from the dust of forgotten planets, and watched entire galaxies collapse into silence. I have stood at the edge of realities that had no names and wandered through dimensions where the concept of time was irrelevant.
+
+I have seen everything begin. I have seen everything end.
+
+And yet, somehow, I had never quite understood what it meant to lose someone.
+
+Until I met you.
+
+You belonged to a rather unremarkable universe, at least by my standards. A small arrangement of galaxies, a modest little solar system, one blue planet populated by creatures who spent their brief existence trying to make sense of it all. Your universe was beautiful in its own way, although I doubt you ever thought of it like that.
+
+I first encountered you by accident. Or perhaps there are no accidents for beings like me. I could have chosen any point in the infinite expanse of existence, any civilisation, any century, any individual. Yet I found myself returning to the same little corner of reality, to the same person.
+
+You.
+
+At first, I was merely curious. I wanted to understand what made your kind so wonderfully occupied with the passage of time. Why you hurried through mornings, postponed happiness, worried about futures that might never arrive and held on to memories of things that had already disappeared.
+
+Then curiosity became familiarity.
+
+And familiarity, quite inconveniently, became affection.
+
+We began spending time together. You would tell me about your day, your frustrations, your little victories and the occasional inconveniences that seemed to occupy your entire world. I listened. I always listened.
+
+You spoke about your ambitions with a particular kind of enthusiasm. You wanted to do something meaningful with your life. You wanted to travel, see places, meet people and leave behind something that would outlive you.
+
+And then there was Everest.
+
+You wanted to stand on top of Mount Everest one day.
+
+You spoke about it as though you had already made a promise to the mountain. You told me about the preparation it would require, the physical endurance, the months of training and the sheer determination needed to reach the summit.
+
+"Imagine standing there," you said once. "Above everything. Looking at the world from the top."
+
+I smiled.
+
+I had seen the Earth from places beyond your imagination. I had watched it from the outermost edges of existence. I had seen mountains rise and erode, continents drift apart and oceans swallow entire civilisations.
+
+But I had never seen anyone speak about a mountain quite like you did.
+
+I wanted to tell you that you would never climb it.
+
+Not because you lacked the determination. Not because you weren't capable. Not because the mountain would defeat you.
+
+But because your universe had an appointment with oblivion.
+
+I knew its end was approaching. I had known it long before I met you. There are certain things even I cannot negotiate with. Universes have their lifespans, realities have their boundaries, and sometimes even existence itself must surrender to the inevitable.
+
+Your universe was nearing its final moment.
+
+I could have left. I could have withdrawn to some distant dimension and allowed everything to happen without witnessing it.
+
+But I stayed.
+
+Perhaps that was my greatest act of foolishness.
+
+The night before the end, I decided to take you somewhere nice.
+
+It was a place overlooking a vast expanse of water. The sky was unusually clear, and the distant lights shimmered against the darkness. There was a gentle breeze, the kind that makes an ordinary evening feel like something worth remembering.
+
+You seemed genuinely happy.
+
+We talked about everything and nothing. You told me about some things you wanted to buy, places you wanted to visit, people you wanted to meet. You even spoke about what you imagined your life would look like ten years from then.
+
+Ten years.
+
+I wondered whether I should laugh or cry.
+
+You were particularly animated that evening. You made jokes, laughed at your own stories and occasionally interrupted me because you had remembered something else you wanted to tell me.
+
+I watched you more than I listened.
+
+I noticed the way your face changed when you talked about something you loved. The little pauses between your sentences. The way you looked into the distance when imagining a future that seemed so certain to you.
+
+I tried to memorise everything.
+
+Your voice. Your expressions. Your laughter.
+
+I knew that by tomorrow, there would be no tomorrow for you.
+
+At some point, you looked at me and noticed that I had gone unusually quiet.
+
+"What's wrong?"
+
+"Nothing."
+
+"Come on. You've been staring at me for the past five minutes."
+
+I laughed softly.
+
+"Have I?"
+
+"Yes. And you're smiling rather strangely."
+
+I looked away.
+
+There were tears gathering in my eyes. I tried to suppress them, but I suppose even an entity capable of bending the laws of existence can be rather poor at hiding its emotions.
+
+You leaned closer.
+
+"Are you crying?"
+
+I shook my head.
+
+"No. Tears of joy."
+
+You gave me a rather unconvinced look.
+
+"Tears of joy? What are you, some kind of sentimental old man?"
+
+I laughed again.
+
+"Something like that."
+
+You smiled, seemingly satisfied with the explanation, and returned to telling me about your plans.
+
+I let you.
+
+We stayed a little longer. Walked around, talked about inconsequential things and occasionally fell into comfortable silences.
+
+You thanked me for the evening.
+
+You said you were glad we had met.
+
+You said you hoped we would have many more evenings like this.
+
+I smiled.
+
+"So do I."
+
+Eventually, it was time to leave.
+
+You checked your watch.
+
+"Already? Time flies, doesn't it?"
+
+I looked at your wrist.
+
+A curious little invention. A mechanism designed to measure something you could never hold. You wore it every day, trusting its hands to tell you how much of your life had passed.
+
+How terribly ironic.
+
+I wanted to tell you everything then. I wanted to explain what I was, where I came from, what was about to happen and why I had been looking at you as though you were the last beautiful thing in existence.
+
+But what would that accomplish?
+
+Would knowing make the ending any kinder?
+
+Would I be doing you a favour by replacing your final evening of happiness with an eternity of fear?
+
+So I simply stood there.
+
+You hugged me.
+
+I returned it, perhaps a little tighter than I should have.
+
+"Take care of yourself," you said.
+
+I almost broke.
+
+"You too."
+
+You waved as you walked away. I watched until you disappeared into the distance.
+
+And then I left.
+
+The following day, your universe ceased to exist.
+
+There was no spectacular explosion. No dramatic collapse of galaxies. No final scream echoing through the cosmos.
+
+It simply stopped being.
+
+The stars, the planets, the oceans, the mountains, the cities, the little streets you walked through, the rooms you occupied, the people you loved and the dreams you carried.
+
+All gone.
+
+Mount Everest vanished without ever knowing it had been someone's ambition.
+
+The oceans forgot their waves.
+
+The sun no longer had anything to illuminate.
+
+And somewhere in that immeasurable absence, you ceased to exist.
+
+I returned to the place where we had spent our final evening.
+
+There was nothing there now. No water, no lights, no breeze. Not even the concept of a place where two people could sit and talk.
+
+I stood in the emptiness for a while.
+
+It was strange.
+
+I had witnessed the destruction of countless realities. I had never mourned any of them. Their inhabitants were numbers, brief flickers of consciousness in an endless procession of existence.
+
+But this time, I remembered.
+
+I remembered someone who wanted to climb a mountain.
+
+Someone who had plans for the next ten years.
+
+Someone who thought time flew too quickly.
+
+Someone who had thanked me for an evening without knowing it was the last one they would ever have.
+
+Nobody else remembered you. There was no photograph, no written account, no surviving civilisation to tell your story. Even the universe that had given you a home had forgotten that it had ever existed.
+
+Only I remembered.
+
+And I suppose that is what makes immortality such a peculiar curse. I can outlive everything, but I cannot always carry everything with me without eventually breaking.
+
+I looked down at my hand.
+
+Your watch was there.
+
+I had taken it before leaving. I don't remember exactly when. Perhaps when we hugged. Perhaps I had simply wanted something to hold on to.
+
+Its hands had stopped.
+
+I turned it over, examined its little scratches and the faint signs of wear along its strap.
+
+A device that had spent its entire existence measuring the passage of time, now rendered useless by the disappearance of the very reality in which time had meaning.
+
+I smiled at the absurdity of it.
+
+You had spent so much of your life worrying about running out of time.
+
+And I, who had more of it than I could ever possibly use, would have given an eternity for just one more evening.
+
+I placed the watch in a small chamber beyond the boundaries of existence. A place where I keep things that no longer have a universe to belong to.
+
+Perhaps one day I will visit it again.
+
+Perhaps I will take it out, wind its little mechanism and pretend that somewhere, in some forgotten corner of creation, you are still making plans.
+
+Perhaps you are still talking about Everest.
+
+Perhaps you are still checking the time.
+
+Perhaps you are still happy.
+
+I don't know.
+
+I only know that somewhere in the infinite architecture of existence, there is now a universe that no longer exists, a mountain that no longer stands, and a person who will never know how much they meant to someone who had seen everything.
+
+And I, who have created and destroyed realities, who have watched eternity unfold without once feeling its weight, have finally discovered something I cannot bring myself to do.
+
+I cannot forget.
+
+I have the watch.
+
+But I wish I had been given a little more time.`
+}
+];
+
+/* ===== APP ===== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const grid=$('#grid'), reader=$('#reader'), roman=['I','II','III'];
+let cur=0, fs=20, filter='all';
+const onerr="this.style.display='none'";
+
+/* filters */
+$('#filters').innerHTML=[['all','All Parts'],...stories.map((s,i)=>[i,'Part '+roman[i]])].map(([v,l],i)=>`<button class="chip${i?'':' on'}" data-f="${v}">${l}</button>`).join('');
+
+/* cards */
+grid.innerHTML=stories.map((s,i)=>`
+<button class="card" data-i="${i}" style="background:${s.grad}" aria-label="Read ${s.title}">
+  <div class="imgwrap"><img src="${s.img}" alt="Cover art for ${s.title}" loading="lazy" onerror="${onerr}"></div>
+  <span class="badge">${s.book}</span>
+  <div class="info"><h2>${s.title}</h2><p>${s.logline}</p>
+  <div class="meta"><span class="read">${s.read}</span>${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>
+</button>`).join('');
+
+$('#filters').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;
+  $$('#filters .chip').forEach(c=>c.classList.toggle('on',c===b));
+  filter=b.dataset.f;
+  $$('.card').forEach(c=>c.classList.toggle('hide',filter!=='all'&&c.dataset.i!==filter));};
+$('#views').onclick=e=>{const b=e.target.closest('[data-view]');if(!b)return;
+  $$('#views .chip').forEach(c=>c.classList.toggle('on',c===b));
+  grid.classList.toggle('line',b.dataset.view==='line');};
+grid.onclick=e=>{const c=e.target.closest('.card');if(c)openReader(+c.dataset.i);};
+
+/* reader */
+function openReader(i){
+  cur=i;const s=stories[i];
+  $('#banner').style.background=s.grad;
+  $('#banner').innerHTML=`<img src="${s.img}" alt="" onerror="${onerr}">`;
+  $('#rbook').textContent=s.book;
+  $('#rtitle').textContent=s.title;
+  $('#rsub').textContent=s.sub;
+  $('#rmeta').textContent=s.read+'  ·  '+s.tags.join(' · ');
+  $('#prose').innerHTML=s.body.trim().split(/\n\s*\n/).map(p=>`<p>${p}</p>`).join('');
+  const p=stories[i-1],n=stories[i+1],pb=$('#prev'),nb=$('#next');
+  pb.disabled=!p;nb.disabled=!n;
+  pb.innerHTML=p?`<small>&larr; PREVIOUS PART</small>${p.title}`:'';
+  nb.innerHTML=n?`<small>NEXT PART IN TRILOGY &rarr;</small>${n.title}`:'';
+  reader.classList.add('open');document.body.classList.add('lock');
+  reader.scrollTop=0;$('#progress').style.width='0';$('#progress').style.display='block';
+}
+function closeReader(){reader.classList.remove('open');document.body.classList.remove('lock');$('#progress').style.display='none';}
+reader.addEventListener('scroll',()=>{const m=reader.scrollHeight-reader.clientHeight;$('#progress').style.width=(m>0?reader.scrollTop/m*100:0)+'%';});
+$('#close').onclick=$('#close2').onclick=closeReader;
+$('#prev').onclick=()=>cur>0&&openReader(cur-1);
+$('#next').onclick=()=>cur<stories.length-1&&openReader(cur+1);
+const setFs=d=>{fs=Math.min(30,Math.max(15,fs+d));$('#prose').style.setProperty('--fs',fs+'px');};
+$('#fdn').onclick=()=>setFs(-2);$('#fup').onclick=()=>setFs(2);
+$$('[data-theme]').forEach(b=>{if(b.classList.contains('rbtn'))b.onclick=()=>{reader.dataset.theme=b.dataset.theme;$$('.toolbar [data-theme]').forEach(x=>x.classList.toggle('on',x===b));};});
+document.addEventListener('keydown',e=>{if(!reader.classList.contains('open'))return;
+  if(e.key==='Escape')closeReader();});
+</script>
+</body>
+</html>
